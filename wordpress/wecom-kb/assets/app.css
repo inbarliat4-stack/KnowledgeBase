@@ -913,6 +913,10 @@ select.s1-input{height:40px;cursor:pointer}
 .kv-rich a{color:#1D45B4;text-decoration:underline}
 .kv-rich blockquote{border-right:3px solid var(--border-strong);padding-right:12px;color:var(--text-2);margin:0 0 12px}
 .kv-rich table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:13.5px;display:block;overflow-x:auto}
+.kv-tfilter{display:flex;align-items:center;gap:10px;margin:8px 0 4px}
+.kv-tfilter input{flex:1;max-width:420px;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:inherit}
+.kv-tfilter input:focus{outline:2px solid #FF3D00;outline-offset:1px}
+.kv-tfilter-count{font-size:12.5px;color:var(--text-muted,#64748b)}
 .kv-rich th,.kv-rich td{border:1px solid var(--border-strong);padding:7px 10px;text-align:right;vertical-align:top;min-width:80px}
 .kv-rich th{background:var(--navy-l);font-weight:700;color:var(--navy)}
 .kv-rich img{max-width:100%;height:auto;border-radius:8px;margin:6px 0}
