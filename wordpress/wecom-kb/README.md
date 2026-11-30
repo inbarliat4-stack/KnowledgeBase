@@ -20,6 +20,16 @@ wecom-kb/
     └── wp-bridge.js/.css ← hand-written WordPress layer (persistence, read-only mode)
 ```
 
+## What's new in 1.6.0 (30.11.2026) – "Version 30.11"
+
+The changes come from `index.html` as usual; the plugin's PHP is unchanged apart from the version number.
+
+- **Content.** `NB_SEED_VERSION` is now 80. New items: I-01 (roaming networks by country, with a search box over the table) and I-100 to I-105 from Kira's new documents (support-expert ticket formats, customer identification, credit formats, November 2026 plans, weFly packages, the Norani settlement). O-10 links to the Israel cellular coverage map. On the first visit, the built-in content is refreshed by the usual rule (items people created or edited in the app are kept).
+- **Diagnosis (M) display, by the new M spec.** "מטרת המסמך"; tiles for every R item the diagnosis leads to, with when to use it; a diagnosis map from the first question with a choice, whose answers jump to the step that handles them; the stages closed at first, with buttons to open or close them all; "עבור ל:" before every referral.
+- **Operating (O) display, by the O spec 1.1.** The device choice at the top; numbered actions again (lead-in lines such as "יש לוודא:" are not numbered); menu paths as bold names joined by arrows, also when the source writes one menu per line; conditions and "כן" / "לא" as branch labels; supplementary notes under "מידע משלים". Device names always in English. Display only: no item text changed.
+- **Info (I) items.** A quoted block (a ticket format, a message text) has a copy button.
+- **Entry password** (GitHub only) also works on a plain-http address, such as a preview on the office network.
+
 ## What's new in 1.5.0 (12.11.2026)
 
 The changes come from `index.html` as usual; the plugin's PHP is unchanged apart from the version number.
