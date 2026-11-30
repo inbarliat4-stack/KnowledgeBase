@@ -2,7 +2,7 @@
 /**
  * Plugin Name: wecom – מאגר ידע פנימי
  * Description: פלטפורמת הידע לנציגי שירות ותמיכה של wecom. מוסיף תבנית עמוד "wecom – מאגר ידע" ושומר את הספרייה, סל המיחזור והיסטוריית הגרסאות במסד הנתונים של WordPress.
- * Version:     1.6.0
+ * Version:     1.6.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: wecom-kb
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WECOM_KB_VERSION', '1.6.0' );
+define( 'WECOM_KB_VERSION', '1.6.1' );
 define( 'WECOM_KB_FILE', __FILE__ );
 define( 'WECOM_KB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WECOM_KB_URL', plugin_dir_url( __FILE__ ) );
@@ -36,6 +36,56 @@ function wecom_kb_view_cap() {
  */
 function wecom_kb_edit_cap() {
 	return apply_filters( 'wecom_kb_edit_cap', 'edit_posts' );
+}
+
+/**
+ * Temporary bridge (Tools → wecom מאגר ידע → "גישה זמנית מהרשת הפנימית").
+ * When an administrator switches it on, a visitor who is NOT signed in can read the
+ * knowledge base, read-only and published items only, but only from an internal
+ * network address (office / VPN). Meant for times when the Microsoft sign-in is
+ * down. Off by default; nothing is saved or edited by guests.
+ * The address is the connection's own (REMOTE_ADDR); forwarded headers are not
+ * trusted, because a visitor can set them.
+ */
+const WECOM_KB_GUEST_OPTION = 'wecom_kb_guest_internal';
+
+function wecom_kb_guest_ranges() {
+	return apply_filters( 'wecom_kb_guest_ranges', array( '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16' ) );
+}
+
+function wecom_kb_ip_in_range( $ip, $cidr ) {
+	list( $net, $bits ) = array_pad( explode( '/', $cidr ), 2, '32' );
+	$ip_long  = ip2long( $ip );
+	$net_long = ip2long( $net );
+	$bits     = (int) $bits;
+	if ( false === $ip_long || false === $net_long || $bits < 0 || $bits > 32 ) {
+		return false;
+	}
+	$mask = 0 === $bits ? 0 : ( -1 << ( 32 - $bits ) ) & 0xFFFFFFFF;
+	return ( $ip_long & $mask ) === ( $net_long & $mask );
+}
+
+function wecom_kb_client_is_internal() {
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+		return false;
+	}
+	foreach ( wecom_kb_guest_ranges() as $cidr ) {
+		if ( wecom_kb_ip_in_range( $ip, $cidr ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** A visitor who is not signed in, allowed in by the temporary bridge. */
+function wecom_kb_is_guest() {
+	return ! is_user_logged_in() && (bool) get_option( WECOM_KB_GUEST_OPTION ) && wecom_kb_client_is_internal();
+}
+
+/** Whoever may read the knowledge base: signed-in users with the view capability, or a bridge guest. */
+function wecom_kb_can_view() {
+	return current_user_can( wecom_kb_view_cap() ) || wecom_kb_is_guest();
 }
 
 register_activation_hook( __FILE__, 'wecom_kb_activate' );
@@ -162,7 +212,9 @@ function wecom_kb_boot_data() {
 		),
 		'version'   => $current ? (int) $current['id'] : 0,
 		'library'   => $current ? $current['data'] : null,
-		'history'   => Wecom_KB_Store::history_list(),
+		// Guests (temporary bridge) don't see the version history: it names editors.
+		'history'   => wecom_kb_is_guest() ? array() : Wecom_KB_Store::history_list(),
+		'guest'     => wecom_kb_is_guest(),
 		'logoutUrl' => wp_logout_url( get_permalink() ),
 		// The knowledge base page's address; the app builds readable item addresses under it.
 		'baseUrl'   => get_permalink( get_queried_object_id() ),

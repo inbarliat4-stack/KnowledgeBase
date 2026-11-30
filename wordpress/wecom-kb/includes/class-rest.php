@@ -18,6 +18,10 @@ class Wecom_KB_Rest {
 		$can_view = function () {
 			return current_user_can( wecom_kb_view_cap() );
 		};
+		// Reading the current library: also a guest of the temporary bridge.
+		$can_read_library = function () {
+			return wecom_kb_can_view();
+		};
 		$can_edit = function () {
 			return current_user_can( wecom_kb_edit_cap() );
 		};
@@ -29,7 +33,7 @@ class Wecom_KB_Rest {
 				array(
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( __CLASS__, 'get_library' ),
-					'permission_callback' => $can_view,
+					'permission_callback' => $can_read_library,
 				),
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
@@ -82,7 +86,7 @@ class Wecom_KB_Rest {
 			array(
 				'version' => $current ? $current['id'] : 0,
 				'library' => $current ? $current['data'] : null,
-				'history' => Wecom_KB_Store::history_list(),
+				'history' => wecom_kb_is_guest() ? array() : Wecom_KB_Store::history_list(),
 			)
 		);
 	}

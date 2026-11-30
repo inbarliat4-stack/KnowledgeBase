@@ -14,6 +14,47 @@ class Wecom_KB_Admin {
 		add_action( 'admin_post_wecom_kb_export', array( __CLASS__, 'export' ) );
 		add_action( 'admin_post_wecom_kb_import', array( __CLASS__, 'import' ) );
 		add_action( 'admin_post_wecom_kb_ai_key', array( __CLASS__, 'save_ai_key' ) );
+		add_action( 'admin_post_wecom_kb_guest', array( __CLASS__, 'save_guest' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'guest_notice' ) );
+	}
+
+	/** Switches the temporary bridge (read without signing in, internal network only) on or off. */
+	public static function save_guest() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'אין הרשאה.', 403 );
+		}
+		check_admin_referer( 'wecom_kb_guest' );
+		$on = isset( $_POST['wecom_kb_guest_on'] );
+		update_option( WECOM_KB_GUEST_OPTION, $on ? 1 : 0 );
+		wp_safe_redirect( add_query_arg( 'wecom_kb_notice', $on ? 'guest_on' : 'guest_off', admin_url( 'tools.php?page=wecom-kb' ) ) . '#wecom-kb-guest' );
+		exit;
+	}
+
+	/** While the bridge is on, every administrator sees a reminder to switch it off later. */
+	public static function guest_notice() {
+		if ( ! current_user_can( 'manage_options' ) || ! get_option( WECOM_KB_GUEST_OPTION ) ) {
+			return;
+		}
+		echo '<div class="notice notice-warning"><p><strong>מאגר הידע פתוח לקריאה ללא התחברות מהרשת הפנימית.</strong> זו גישה זמנית. כשההתחברות עם Microsoft חוזרת לעבוד, יש לכבות אותה ב<a href="' . esc_url( admin_url( 'tools.php?page=wecom-kb#wecom-kb-guest' ) ) . '">הגדרות מאגר הידע</a>.</p></div>';
+	}
+
+	private static function render_guest() {
+		$on = (bool) get_option( WECOM_KB_GUEST_OPTION );
+		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+		?>
+		<h2 id="wecom-kb-guest">גישה זמנית מהרשת הפנימית</h2>
+		<p style="max-width:760px">כשההתחברות עם Microsoft לא עובדת, אפשר לפתוח את מאגר הידע לקריאה <strong>בלי התחברות</strong>, רק למי שגולש מהרשת הפנימית (משרד או VPN). המבקרים רואים רק פריטים שפורסמו, בלי עריכה ובלי היסטוריית גרסאות. משתמשים מחוברים ממשיכים לעבוד כרגיל.
+			<br><strong>לתשומת לב:</strong> בזמן שהגישה פתוחה אין תיעוד של מי קרא מה, וכל מי שמחובר לרשת הפנימית יכול לקרוא. כבו אותה ברגע שההתחברות חוזרת לעבוד.</p>
+		<p>טווחי כתובות מותרים: <code dir="ltr"><?php echo esc_html( implode( ', ', wecom_kb_guest_ranges() ) ); ?></code>
+			· הכתובת שלכם עכשיו: <code dir="ltr"><?php echo esc_html( $ip ); ?></code> (<?php echo wecom_kb_client_is_internal() ? 'ברשת הפנימית' : 'מחוץ לטווחים'; ?>)</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="wecom_kb_guest">
+			<?php wp_nonce_field( 'wecom_kb_guest' ); ?>
+			<label><input type="checkbox" name="wecom_kb_guest_on" value="1" <?php checked( $on ); ?>> פתיחת מאגר הידע לקריאה ללא התחברות מהרשת הפנימית</label>
+			<p><?php submit_button( 'שמירה', 'primary', 'submit', false ); ?>
+				<?php if ( $on ) : ?><span style="color:#b32d2e;margin-right:10px">● פתוח עכשיו</span><?php else : ?><span style="color:#50575e;margin-right:10px">○ סגור (כל המשתמשים מתחברים)</span><?php endif; ?></p>
+		</form>
+		<?php
 	}
 
 	public static function save_ai_key() {
@@ -60,6 +101,10 @@ class Wecom_KB_Admin {
 				<div class="notice notice-success"><p>הייבוא הושלם. הגרסה הקודמת נשמרה בהיסטוריית הגרסאות.</p></div>
 			<?php elseif ( 'ai_saved' === $notice ) : ?>
 				<div class="notice notice-success"><p>הגדרות המרת המסמכים נשמרו.</p></div>
+			<?php elseif ( 'guest_on' === $notice ) : ?>
+				<div class="notice notice-success"><p>מאגר הידע פתוח עכשיו לקריאה ללא התחברות מהרשת הפנימית.</p></div>
+			<?php elseif ( 'guest_off' === $notice ) : ?>
+				<div class="notice notice-success"><p>הגישה הזמנית נסגרה. כל המשתמשים מתחברים כרגיל.</p></div>
 			<?php elseif ( $notice ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( $notice ); ?></p></div>
 			<?php endif; ?>
@@ -93,6 +138,8 @@ class Wecom_KB_Admin {
 					</td>
 				</tr>
 			</table>
+
+			<?php self::render_guest(); ?>
 
 			<h2>המרת מסמכי מקור (AI)</h2>
 			<p style="max-width:760px">עורכים יכולים להעלות מסמך מקור (PDF, Word או טקסט) והמערכת ממירה אותו לטיוטת פריט ידע במבנה המתאים. הטיוטה לא מתפרסמת אוטומטית: עורך בודק ומאשר אותה.

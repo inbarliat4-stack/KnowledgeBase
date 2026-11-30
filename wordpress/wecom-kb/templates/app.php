@@ -10,10 +10,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! is_user_logged_in() ) {
+// A visitor who is not signed in goes to the login page, unless the temporary
+// bridge lets them in (switched on, and the visitor is on the internal network).
+if ( ! is_user_logged_in() && ! wecom_kb_is_guest() ) {
 	auth_redirect();
 }
-if ( ! current_user_can( wecom_kb_view_cap() ) ) {
+if ( ! wecom_kb_can_view() ) {
 	wp_die( 'אין לך הרשאה לצפות במאגר הידע.', 'wecom', array( 'response' => 403 ) );
 }
 
