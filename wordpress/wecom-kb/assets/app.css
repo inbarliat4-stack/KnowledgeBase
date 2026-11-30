@@ -996,6 +996,29 @@ select.s1-input{height:40px;cursor:pointer}
 .m-cond{grid-column:1;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
 .m-if{font-size:11px;font-weight:700;color:#fff;background:#6D3FD1;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 .m-branch-note{grid-column:1;font-size:13px;color:var(--text-2);line-height:1.5}
+.m-sec-title{font-size:15px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.m-rtiles,.m-dmap{margin-bottom:18px}
+.m-rtiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.m-rtile{position:relative;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.m-rtile:hover{border-color:var(--border-strong)}
+.m-rtile-name{font-family:Rubik,sans-serif;font-size:14px;font-weight:700;color:var(--navy);background:none;border:0;padding:0 0 0 22px;text-align:right;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.m-rtile-name:hover{text-decoration-color:var(--navy)}
+.m-rtile .nb-newtab{position:absolute;top:10px;left:10px}
+.m-rtile-when{font-size:12.5px;color:var(--text-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.m-dmap{background:#F7F4FE;border:1px solid #DCCFF7;border-radius:12px;padding:12px 14px}
+.m-dmap-q{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.5;margin-bottom:10px}
+.m-dmap-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.m-dmap-opt{font-family:Rubik,sans-serif;font-size:13.5px;font-weight:600;color:var(--text);background:var(--white);border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:right;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.m-dmap-opt:hover{border-color:#6D3FD1;color:#6D3FD1}
+.m-steps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.m-steps-head .m-sec-title{margin:0}
+.m-allctl{display:flex;gap:6px}
+.m-allctl button{font-family:Rubik,sans-serif;font-size:12px;font-weight:600;color:var(--text-2);background:var(--white);border:1px solid var(--border);border-radius:20px;padding:4px 11px;cursor:pointer}
+.m-allctl button:hover{border-color:var(--navy);color:var(--navy)}
+.m-goto{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;gap:8px}
+.m-goto-label{font-size:12.5px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.m-goto .m-target{grid-column:auto;grid-row:auto}
+@media(max-width:640px){.m-goto{grid-column:1;grid-row:auto;flex-wrap:wrap}}
 .m-target{grid-column:2;grid-row:1/span 2;font-family:Rubik,sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 12px;text-align:right}
 button.m-target{cursor:pointer;transition:all var(--t)}
 .m-target.step{color:#6D3FD1;background:#fff;border:1.5px solid #6D3FD1;white-space:nowrap}
@@ -1286,6 +1309,23 @@ body:not(.wkb-readonly) .av-head .av-date{display:none}
 /* No numbered circles on the item page either: every step is a small grey bullet. */
 .av-o .o-steps>li{padding-right:20px}
 .av-o .o-steps>li::before{right:5px;top:14px;width:5px;height:5px;background:var(--border-strong)}
+/* O spec 1.1 (30.11.2026): action steps numbered with a prominent number, in a vertical sequence. */
+.av-o ol.o-steps{gap:0}
+.av-o ol.o-steps>li{padding:9px 40px 9px 0;border-bottom:1px solid var(--border)}
+.av-o ol.o-steps>li:last-child{border-bottom:0}
+.av-o ol.o-steps>li::before{content:counter(ostep);right:0;top:8px;width:26px;height:26px;border-radius:50%;background:#2E5CE0;color:#fff;font-size:13px;font-weight:700}
+.av-o ol.o-steps>li:has(.av-ref-row)::before{top:20px}
+.av-o .o-text b{font-weight:700;color:var(--navy)}
+.o-path{display:inline}
+.o-sep{color:var(--muted);font-weight:400;margin:0 5px}
+.av-o ol.o-steps>li.o-branch{counter-increment:none;padding:10px 0 2px;border-bottom:0}
+.av-o ol.o-steps>li.o-branch::before{display:none}
+.o-branch-label{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3FB;border:1px solid #CFDCF5;border-radius:6px;padding:1px 9px}
+.av-o ol.o-steps>li.o-lead{counter-increment:none;padding:9px 0 3px;border-bottom:0;font-weight:600;color:var(--navy)}
+.av-o ol.o-steps>li.o-lead::before{display:none}
+.av-o ol.o-steps>li.o-branch-lead{font-weight:400;padding-top:10px}
+.av-notes-head{font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:.2px;margin-bottom:2px}
+.av-notes{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
 /* A step with a link box beside it: text and bullet start level with the box's middle,
    so the bullet stays on the text's first line (the row used to centre the text, not the bullet). */
 .av-o .o-steps .av-ref-row{align-items:start}

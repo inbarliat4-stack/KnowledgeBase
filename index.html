@@ -1007,6 +1007,29 @@ select.s1-input{height:40px;cursor:pointer}
 .m-cond{grid-column:1;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
 .m-if{font-size:11px;font-weight:700;color:#fff;background:#6D3FD1;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 .m-branch-note{grid-column:1;font-size:13px;color:var(--text-2);line-height:1.5}
+.m-sec-title{font-size:15px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.m-rtiles,.m-dmap{margin-bottom:18px}
+.m-rtiles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.m-rtile{position:relative;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.m-rtile:hover{border-color:var(--border-strong)}
+.m-rtile-name{font-family:Rubik,sans-serif;font-size:14px;font-weight:700;color:var(--navy);background:none;border:0;padding:0 0 0 22px;text-align:right;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+.m-rtile-name:hover{text-decoration-color:var(--navy)}
+.m-rtile .nb-newtab{position:absolute;top:10px;left:10px}
+.m-rtile-when{font-size:12.5px;color:var(--text-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.m-dmap{background:#F7F4FE;border:1px solid #DCCFF7;border-radius:12px;padding:12px 14px}
+.m-dmap-q{font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.5;margin-bottom:10px}
+.m-dmap-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.m-dmap-opt{font-family:Rubik,sans-serif;font-size:13.5px;font-weight:600;color:var(--text);background:var(--white);border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:right;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.m-dmap-opt:hover{border-color:#6D3FD1;color:#6D3FD1}
+.m-steps-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.m-steps-head .m-sec-title{margin:0}
+.m-allctl{display:flex;gap:6px}
+.m-allctl button{font-family:Rubik,sans-serif;font-size:12px;font-weight:600;color:var(--text-2);background:var(--white);border:1px solid var(--border);border-radius:20px;padding:4px 11px;cursor:pointer}
+.m-allctl button:hover{border-color:var(--navy);color:var(--navy)}
+.m-goto{grid-column:2;grid-row:1/span 2;display:flex;align-items:center;gap:8px}
+.m-goto-label{font-size:12.5px;font-weight:700;color:var(--text-2);white-space:nowrap}
+.m-goto .m-target{grid-column:auto;grid-row:auto}
+@media(max-width:640px){.m-goto{grid-column:1;grid-row:auto;flex-wrap:wrap}}
 .m-target{grid-column:2;grid-row:1/span 2;font-family:Rubik,sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 12px;text-align:right}
 button.m-target{cursor:pointer;transition:all var(--t)}
 .m-target.step{color:#6D3FD1;background:#fff;border:1.5px solid #6D3FD1;white-space:nowrap}
@@ -1297,6 +1320,23 @@ body:not(.wkb-readonly) .av-head .av-date{display:none}
 /* No numbered circles on the item page either: every step is a small grey bullet. */
 .av-o .o-steps>li{padding-right:20px}
 .av-o .o-steps>li::before{right:5px;top:14px;width:5px;height:5px;background:var(--border-strong)}
+/* O spec 1.1 (30.11.2026): action steps numbered with a prominent number, in a vertical sequence. */
+.av-o ol.o-steps{gap:0}
+.av-o ol.o-steps>li{padding:9px 40px 9px 0;border-bottom:1px solid var(--border)}
+.av-o ol.o-steps>li:last-child{border-bottom:0}
+.av-o ol.o-steps>li::before{content:counter(ostep);right:0;top:8px;width:26px;height:26px;border-radius:50%;background:#2E5CE0;color:#fff;font-size:13px;font-weight:700}
+.av-o ol.o-steps>li:has(.av-ref-row)::before{top:20px}
+.av-o .o-text b{font-weight:700;color:var(--navy)}
+.o-path{display:inline}
+.o-sep{color:var(--muted);font-weight:400;margin:0 5px}
+.av-o ol.o-steps>li.o-branch{counter-increment:none;padding:10px 0 2px;border-bottom:0}
+.av-o ol.o-steps>li.o-branch::before{display:none}
+.o-branch-label{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:#EEF3FB;border:1px solid #CFDCF5;border-radius:6px;padding:1px 9px}
+.av-o ol.o-steps>li.o-lead{counter-increment:none;padding:9px 0 3px;border-bottom:0;font-weight:600;color:var(--navy)}
+.av-o ol.o-steps>li.o-lead::before{display:none}
+.av-o ol.o-steps>li.o-branch-lead{font-weight:400;padding-top:10px}
+.av-notes-head{font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:.2px;margin-bottom:2px}
+.av-notes{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
 /* A step with a link box beside it: text and bullet start level with the box's middle,
    so the bullet stays on the text's first line (the row used to centre the text, not the bullet). */
 .av-o .o-steps .av-ref-row{align-items:start}
@@ -4727,13 +4767,28 @@ function nbIsDeviceTitle(t){
   return t.length>0&&t.length<=48&&!/https?:/.test(t)&&!/^(שלב|אם|לאחר|בדיקת|ב-|החל|יתר)/.test(nbTitleText(t))&&!/:\s*\S/.test(t)&&NB_DEVICE_RE.test(t);
 }
 // A device name in full; an English name next to a Hebrew one goes on its own line.
+// Device names are always shown in English (30.11.2026), whatever language the source uses.
+// Display only: the item's own section title is not changed.
+var NB_DEVICE_EN=[
+  ['עם יותר מ־SIM / eSIM אחד','with more than one SIM / eSIM'],['עם יותר מ-SIM / eSIM אחד','with more than one SIM / eSIM'],
+  ['נקודת גישה אישית / Hotspot','Hotspot'],['ומכשירי Android אחרים','and other Android devices'],
+  ['מכשיר אנדרואיד אחר','Other Android device'],['מכשירי Apple','Apple'],['מכשירי Samsung','Samsung'],
+  ['גוגל פיקסל','Google Pixel'],['וואן פלוס','OnePlus'],['אייפון','iPhone'],['סמסונג','Samsung'],['שיאומי','Xiaomi'],
+  ['רדמי','Redmi'],['פוקו','POCO'],['וואווי','Huawei'],['מוטורולה','Motorola'],['אופו','Oppo'],['רילמי','Realme'],
+  ['אנדרואיד','Android'],['כשר','Kosher']
+];
+function nbDeviceEnglish(title){
+  var t=nbPlain(title).trim().replace(/^[^A-Za-z֐-׿]+/,'').replace(/[^A-Za-z0-9֐-׿)]+$/,'');
+  NB_DEVICE_EN.forEach(function(p){ t=t.split(p[0]).join(p[1]); });
+  t=t.replace(/[֐-׿]+/g,' ');                         // any Hebrew word left over
+  var parts=t.split(/\s+[–—-]\s+/).map(function(x){return x.replace(/\s{2,}/g,' ').trim();}).filter(Boolean);
+  // "Xiaomi / Redmi / POCO – Xiaomi": a part already named before it is dropped.
+  parts=parts.filter(function(p,i){ return !parts.slice(0,i).some(function(q){ return q.toLowerCase().indexOf(p.toLowerCase())!==-1; }); });
+  t=parts.join(' – ').replace(/\b(.+?)\s+\1\b/gi,'$1').replace(/\s{2,}/g,' ').trim();
+  return t||nbPlain(title).trim();
+}
 function nbDeviceNameHTML(title){
-  var t=nbPlain(title).trim().replace(/[\s–—-]+$/,'');
-  var lat=t.match(/[A-Za-z][A-Za-z0-9.+()\/ \-]*[A-Za-z0-9)+]/g)||[];
-  if(lat.length!==1||!/[֐-׿]/.test(t)) return '<span class="av-he">'+nbEsc(t)+'</span>';
-  var he=t.replace(lat[0],' ').replace(/\s*[–—-]\s*$/,'').replace(/\s{2,}/g,' ').trim();
-  if(!/[֐-׿]/.test(he)) return '<span class="av-he">'+nbEsc(t)+'</span>';
-  return '<span class="av-he">'+nbEsc(he)+'</span><span class="av-en">'+nbEsc(lat[0].trim())+'</span>';
+  return '<span class="av-en-only" dir="ltr">'+nbEsc(nbDeviceEnglish(title))+'</span>';
 }
 // The device a section is for, so the same device under several stages is one choice.
 function nbDeviceKey(title){ return nbTitleText(title).replace(/[\s–—-]+$/,'').replace(/\s+/g,' ').toLowerCase(); }
@@ -4756,16 +4811,119 @@ function nbPickDevice(key){
   if(first) nbRevealEl(first);
 }
 function nbSetOMode(full){ nbOFull=!!full; nbApplyOView(); }
+// O (spec 1.1, 30.11.2026): emphasis only, the source wording is never changed.
+// - A menu path (parts joined by ←, ->, → or >): each part in bold, joined by an arrow.
+// - A quoted menu or button name ("נדידת נתונים"): in bold, quotes kept.
+// - A short label before a colon at the start ("אייפון:"): in bold.
+// Lines that already hold markup (links, images) are left as they are.
+function nbOEmph(t){
+  if(!t||/<|&/.test(t)) return t;
+  var SEP=/\s*(?:->|←|→|↓|>)\s*/;
+  var out=t, parts=t.split(SEP);
+  if(parts.length>=2&&parts[0].trim()){
+    var first=parts[0], lead='', m=/^(.*[:：]\s*)(.+)$/.exec(first);
+    if(m){ lead=m[1]; first=m[2]; }
+    else { m=/^(.*\s)?(\S+)$/.exec(first); if(m&&m[1]&&first.length>22){ lead=m[1]; first=m[2]; } }
+    var last=parts[parts.length-1], tail='', d=/^([^.;]{1,48})([.;].*)$/.exec(last);
+    if(d){ last=d[1]; tail=d[2]; } else if(last.length>48){ tail=last; last=''; }
+    var mid=parts.slice(1,-1);
+    if(first.length<=40&&mid.every(function(p){return p.length<=48;})){
+      var segs=[first].concat(mid); if(last) segs.push(last);
+      if(/^[^:<]{2,24}:\s*$/.test(lead)&&!/^(אם|כאשר|במקרה|לאחר|אין)\s/.test(lead)) lead='<b>'+lead.trim()+'</b> ';
+      out=lead+'<span class="o-path">'+segs.map(function(p){return '<b>'+p.trim()+'</b>';}).join('<span class="o-sep" aria-hidden="true">←</span>')+'</span>'+(tail?(last?'':' ')+tail:'');
+      return out;
+    }
+  }
+  out=out.replace(/(^|[\s(:־-])(["“״])([^"“”״]{1,40}?)(["”״])(?=$|[\s.,;:)!?])/g,function(_,a,q1,w,q2){ return a+'<b>'+q1+w+q2+'</b>'; });
+  var lab=/^([^:<]{2,24}):(\s+\S)/.exec(out);
+  if(lab&&!/^(אם|כאשר|במקרה|לאחר|אין)\s/.test(lab[1])) out='<b>'+lab[1]+':</b>'+out.slice(lab[1].length+1);
+  return out;
+}
+// A referral the source splits over lines ("חזור למסלול:" / "R-02 - …" / "והמשך לבדיקה הבאה.")
+// is one action, so it shows as one step. The words are joined as they are, nothing else changes.
+function nbOJoinRefs(list){
+  var out=[], REF=/^["״“]?\s*[A-Z]\s*-\s*\d{2,3}(?!\d)/;
+  for(var i=0;i<list.length;i++){
+    var s=list[i], t=nbPlain(s.text).trim(), nx=list[i+1];
+    // A navigation path written one menu per line, after a label ("נתיב:", "אם קיימים שני קווים:"):
+    // one step, shown as label + menus joined by arrows.
+    if(/:$/.test(t)&&t.length<=40&&!s.img&&!/</.test(s.text)){
+      var parts=[], j=i+1;
+      while(j<list.length&&!list[j].img&&!/</.test(list[j].text)){
+        var pt=nbPlain(list[j].text).trim();
+        if(!pt||pt.length>70||/[.:;!?]$/.test(pt)||REF.test(pt)||/\b[A-Z]-\d{2,3}\b/.test(pt)) break;
+        // A line that is only an arrow is the separator itself; arrows inside a line split it.
+        pt.split(/\s*↓\s*/).forEach(function(x){ if(x&&!/^[↑←→>\-–|]+$/.test(x)) parts.push(x); });
+        j++;
+      }
+      if(parts.length&&(/נתיב|מסלול/.test(t)||/^(הגדרות|Settings|אזור אישי|האזור האישי)/i.test(parts[0]))){
+        out.push({text:s.text+' '+parts.join(' > '),img:null,lead:t,path:parts}); i=j-1; continue;
+      }
+    }
+    // A short instruction label and the line it introduces ("שאל:" / "<the question>"): one step.
+    if(/^(שאל|ברר|אמור|חפש|הנחה את הלקוח|היכנס|היכנס אל)\s*:$/.test(t)&&!s.img&&nx&&!nx.img
+      &&!/^(?:אם\s+)?(כן|לא)\s*[:.]?$/.test(nbPlain(nx.text).trim())&&!/:$/.test(nbPlain(nx.text).trim())){
+      out.push({text:s.text+' '+nx.text,img:null}); i++; continue;
+    }
+    // An action and its object on the next line ("הפעל:" / "\"נדידת נתונים\""): one step.
+    if(/:$/.test(t)&&!/^אם\s/.test(t)&&!s.img&&nx&&!nx.img&&/^["״“][^"״”“]{1,40}["״”]\.?$/.test(nbPlain(nx.text).trim())){
+      out.push({text:s.text+' '+nx.text,img:null}); i++; continue;
+    }
+    if(/:$/.test(t)&&!s.img&&nx&&!nx.img&&REF.test(nbPlain(nx.text).trim())){
+      var m={text:s.text+' '+nx.text,img:null}; i++;
+      var nn=list[i+1];
+      if(nn&&!nn.img&&/^ו/.test(nbPlain(nn.text).trim())){ m.text+=' '+nn.text; i++; }
+      out.push(m); continue;
+    }
+    out.push(s);
+  }
+  return out;
+}
+// A sentence the source stored as a section title with nothing under it ("שליחת QR -> …",
+// "חשוב: …", "R-11 …") is a line of the section before it, so it is shown there.
+// Display only: the item's data is not changed.
+function nbOFoldLines(G){
+  var out=[];
+  G.forEach(function(g){
+    var t=nbPlain(g.title||'').trim();
+    var line=!g.steps.length&&t&&!nbIsDeviceTitle(g.title)&&!nbStageNum(g.title)
+      &&(t.length>40||/:\s*\S/.test(t)||/->|←|→|\s>\s/.test(t)||/^(->|[A-Z]\s*-\s*\d{2,3}(?!\d))/.test(t));
+    if(line&&out.length){
+      var p=out[out.length-1];
+      out[out.length-1]={title:p.title,ordered:p.ordered,steps:p.steps.concat([{text:g.title,img:null}])};
+      return;
+    }
+    out.push(g);
+  });
+  return out;
+}
 function nbOViewHTML(b){
-  var G=b.groups||[], n=G.length;
+  var G=nbOFoldLines(b.groups||[]), n=G.length;
   var isDev=G.map(function(g){ return nbIsDeviceTitle(g.title); });
   var hasDev=isDev.indexOf(true)!==-1;
   var warnRe=/^(⚠(?!\s*חסר)|חשוב|שים לב|אזהרה)/;
-  var steps=function(g){
+  var steps=function(g,intro){
     if(!g.steps.length) return '';
-    return (g.ordered===false?'<ul class="o-steps o-plain">':'<ol class="o-steps">')
-      +g.steps.map(function(s){ return '<li'+(warnRe.test(nbPlain(s.text).trim())?' class="av-warn"':'')+'><div class="o-text">'+s.text+'</div>'+nbImgHTML(s.img)+'</li>'; }).join('')
-      +(g.ordered===false?'</ul>':'</ol>');
+    // A bullet the source typed into the text ("• ה-eSIM מופיע…") is list formatting: hidden.
+    var list=nbOJoinRefs(g.steps.map(function(s){ return {text:String(s.text||'').replace(/^\s*[•▪·‣◦]\s*/,''),img:s.img}; }));
+    // A bulleted section with a lead-in ("יש לוודא:") and items after it is a list of checks:
+    // the items are numbered, as in action sections (not in the explanation at the top).
+    var numbered=g.ordered!==false||(!intro&&list.some(function(s,i){ return i<list.length-1&&!s.path&&/:$/.test(nbPlain(s.text).trim()); }));
+    return (numbered?'<ol class="o-steps">':'<ul class="o-steps o-plain">')
+      +list.map(function(s,si,all){
+        // A bare "כן" / "לא" heads the branch that follows: a label, not a numbered action (as in R).
+        var yn=/^(?:אם\s+)?(כן|לא)\s*[:.]?$/.exec(nbPlain(s.text).trim());
+        if(yn&&!s.img) return '<li class="o-branch"><span class="o-branch-label">אם '+yn[1]+'</span></li>';
+        // A line that introduces the list after it ("יש לוודא:") is a lead-in, not an action:
+        // no number; the actions around it keep their running numbers.
+        if(!s.path&&!s.img&&si<all.length-1&&/:$/.test(nbPlain(s.text).trim())){
+          // A condition ("אם האפשרות אינה מופיעה:") heads its branch, like "אם כן" / "אם לא".
+          if(/^(אם|במקרה|כאשר)\s/.test(nbPlain(s.text).trim())) return '<li class="o-lead o-branch-lead"><span class="o-branch-label">'+s.text+'</span></li>';
+          return '<li class="o-lead"><div class="o-text">'+nbOEmph(s.text)+'</div></li>';
+        }
+        var body=s.path?'<b>'+s.lead+'</b> <span class="o-path">'+s.path.map(function(p){return '<b>'+p+'</b>';}).join('<span class="o-sep" aria-hidden="true">←</span>')+'</span>':nbOEmph(s.text);
+        return '<li'+(warnRe.test(nbPlain(s.text).trim())?' class="av-warn"':'')+'><div class="o-text">'+body+'</div>'+nbImgHTML(s.img)+'</li>'; }).join('')
+      +(numbered?'</ol>':'</ul>');
   };
   // Closing notes: the trailing run of note sections after the last device or stage.
   var notesFrom=n;
@@ -4799,11 +4957,12 @@ function nbOViewHTML(b){
   var keys=[];
   devs.forEach(function(d){ d.key=nbDeviceKey(d.g.title); if(keys.indexOf(d.key)===-1){ keys.push(d.key); d.first=true; } });
   var html='<div class="kv-o av-o'+(devs.length?' av-o-pick':'')+'">';
-  if(introEnd) html+='<div class="av-intro">'+G.slice(0,introEnd).map(function(g){return (g.title?'<div class="av-intro-title">'+g.title+'</div>':'')+steps(g);}).join('')+'</div>';
+  var introHTML=introEnd?'<div class="av-intro">'+G.slice(0,introEnd).map(function(g){return (g.title?'<div class="av-intro-title">'+g.title+'</div>':'')+steps(g,true);}).join('')+'</div>':'';
+  if(!devs.length) html+=introHTML;
   if(devs.length) html+='<nav class="av-picker" id="av-picker" aria-label="בחירת מכשיר"><div class="av-picker-title">בחירת מכשיר</div><div class="av-picker-grid">'
     +devs.filter(function(d){return d.first;}).map(function(d){
       return '<button type="button" class="av-dev-btn" data-dev="'+nbEsc(d.key)+'" aria-pressed="false" onclick="nbPickDevice(this.getAttribute(\'data-dev\'))">'+nbDeviceNameHTML(d.g.title)+'</button>';
-    }).join('')+'</div><div class="av-pick-hint">בחרו מכשיר כדי להציג את הוראות התפעול שלו. כל המכשירים מוצגים ב"תצוגה מלאה".</div></nav>';
+    }).join('')+'</div><div class="av-pick-hint">בחרו מכשיר כדי להציג את הוראות התפעול שלו. כל המכשירים מוצגים ב"תצוגה מלאה".</div></nav>'+introHTML;
   html+=parts.map(function(p){
     if(p.dev){
       var d=p.dev;
@@ -4816,8 +4975,8 @@ function nbOViewHTML(b){
     return '<section class="av-sec" id="'+p.id+'"'+(sn?' data-stage="'+sn+'"':'')+(hasDev?'':' data-toc-title="'+nbEsc(nbPlain(g.title))+'"')+'>'
       +(g.title?'<h2 class="av-sec-title">'+g.title+'</h2>':'')+steps(g)+'</section>';
   }).join('');
-  if(notesFrom<n) html+='<div class="av-notes">'+G.slice(notesFrom).map(function(g){
-    var L=g.steps.map(function(s){ return '<li'+(warnRe.test(nbPlain(s.text).trim())?' class="av-warn"':'')+'>'+s.text+nbImgHTML(s.img)+'</li>'; }).join('');
+  if(notesFrom<n) html+='<div class="av-notes"><div class="av-notes-head">מידע משלים</div>'+G.slice(notesFrom).map(function(g){
+    var L=g.steps.map(function(s){ return '<li'+(warnRe.test(nbPlain(s.text).trim())?' class="av-warn"':'')+'>'+nbOEmph(s.text)+nbImgHTML(s.img)+'</li>'; }).join('');
     return '<div class="av-notes-title">'+g.title+'</div>'+(L?'<ul>'+L+'</ul>':'');
   }).join('')+'</div>';
   return html+'</div>';
@@ -5057,6 +5216,8 @@ function nbBuildToolbar(root){
   if(!toc&&!mode) bar.remove();
   if(pick) nbApplyOView();
   nbApplyViewMode(units>1?nbViewMode():'full');
+  // Diagnosis (M): the stages start closed, so the agent picks where to look.
+  if(root.querySelector('.m-tree')) nbMAll(false);
 }
 
 // ── Feedback from agents ──
@@ -5279,13 +5440,13 @@ function nbMTreeHTML(doc,b){
     if(/^q:\d+$/.test(go)){
       var n=parseInt(go.slice(2),10), q=b.questions[n];
       if(!q) return '<div class="m-target end">השלב שאליו מפנה התשובה כבר לא קיים</div>';
-      return '<button class="m-target step" onclick="'+action(a,from)+'"><span class="m-target-kind">שלב '+(n+1)+'</span><span>'+q.title+'</span><span class="m-go-arrow">←</span></button>';
+      return '<div class="m-goto"><span class="m-goto-label">עבור ל:</span><button class="m-target step" onclick="'+action(a,from)+'"><span class="m-target-kind">שלב '+(n+1)+'</span><span>'+q.title+'</span><span class="m-go-arrow">←</span></button></div>';
     }
     if(go.indexOf('item:')===0){
       var d=window.dynamicDocs[go.slice(5)];
       if(!d) return '<div class="m-target end">פריט הידע שאליו מפנה התשובה כבר לא קיים</div>';
       if(!nbVisible(d)) return '<div class="m-target end">פריט הידע עדיין לא פורסם — פנו לראש הצוות</div>';
-      return '<button class="m-target item" onclick="'+action(a,from)+'" title="'+nbEsc(nbPlain(d.topic))+'">'+nbKindBadge(d.kind,true)+'<span>'+nbEsc(nbSplitTitle(d.topic).title)+'</span><span class="m-go-arrow">←</span>'+nbNewTabIcon(go.slice(5))+'</button>';
+      return '<div class="m-goto"><span class="m-goto-label">עבור ל:</span><button class="m-target item" onclick="'+action(a,from)+'" title="'+nbEsc(nbPlain(d.topic))+'">'+nbKindBadge(d.kind,true)+'<span>'+nbEsc(nbSplitTitle(d.topic).title)+'</span><span class="m-go-arrow">←</span>'+nbNewTabIcon(go.slice(5))+'</button></div>';
     }
     // A document that is not in the app yet (a.ext names it): marked for completion, not a link.
     if(a.ext) return '<div class="m-target ext" title="הפניה שלא זוהתה בפריטי הידע – להשלמה"><span class="av-todo">להשלמה</span> '+a.ext+'</div>';
@@ -5310,11 +5471,78 @@ function nbMTreeHTML(doc,b){
       }).join('')+'</div></section>';
   }).join('');
   return '<div class="kv-m m-tree">'
-    +(b.intro.length?'<div class="m-intro">'+nbMIntroLines(b.intro)+'</div>':'')
+    +nbMPurposeHTML(b.intro)
+    +nbMRTilesHTML(b)
+    +nbMMapHTML(b)
+    +'<div class="m-steps-head"><h2 class="m-sec-title">שלבי האבחון</h2><div class="m-allctl"><button type="button" onclick="nbMAll(true)">פתיחת כל השלבים</button><button type="button" onclick="nbMAll(false)">סגירת כל השלבים</button></div></div>'
     +steps
     +(b.outro.length?'<div class="m-outro"><div class="m-outro-title">הנחיות כלליות</div><ul>'+b.outro.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div>':'')
     +'</div>';
 }
+// "מטרת המסמך": the intro under that title (added when the source has no title of its own).
+function nbMPurposeHTML(intro){
+  if(!intro||!intro.length) return '';
+  var lines=intro.slice();
+  if(!/^מטרת (המסמך|האבחון)/.test(nbPlain(lines[0]).trim())) lines.unshift('מטרת המסמך');
+  return '<div class="m-intro m-purpose">'+nbMIntroLines(lines)+'</div>';
+}
+// When to use an R item: the opening of its own "מתי משתמשים" section, or else the
+// answer in this diagnosis that leads to it. Nothing is made up.
+function nbRWhen(d,fallback){
+  var st=(d&&d.stages)||[], w=null;
+  for(var i=0;i<st.length;i++) if(/מתי משתמשים/.test(nbPlain(st[i].title||''))){ w=st[i]; break; }
+  if(w){
+    var out=[];
+    (w.items||[]).some(function(it){
+      var t=nbPlain(typeof it==='object'?it.text:it).trim();
+      if(!t) return false;
+      if(/:$/.test(t)&&out.length) return true;
+      out.push(t.replace(/:$/,''));
+      return out.join(' ').length>110;
+    });
+    var txt=out.join(' ').replace(/\s+/g,' ').trim();
+    if(txt) return txt;
+  }
+  return nbPlain(fallback||'').trim();
+}
+// "מעבר ישיר למסלולי טיפול": every R item this diagnosis leads to, in source order.
+function nbMRTilesHTML(b){
+  var seen={}, tiles=[];
+  b.questions.forEach(function(q){ q.answers.forEach(function(a){
+    var go=a.go||''; if(go.indexOf('item:')!==0) return;
+    var id=go.slice(5), d=window.dynamicDocs[id];
+    if(!d||d.kind!=='R'||seen[id]||!nbVisible(d)) return;
+    seen[id]=1; tiles.push({id:id,d:d,when:nbRWhen(d,a.text)});
+  }); });
+  if(!tiles.length) return '';
+  return '<nav class="m-rtiles" aria-label="מעבר ישיר למסלולי טיפול"><h2 class="m-sec-title">מעבר ישיר למסלולי טיפול</h2><div class="m-rtiles-grid">'
+    +tiles.map(function(t){
+      return '<div class="m-rtile"><button type="button" class="m-rtile-name" onclick="showDynamicDoc(\''+nbEsc(t.id)+'\')">'+nbEsc(nbSplitTitle(t.d.topic).title)+'</button>'+nbNewTabIcon(t.id)
+        +(t.when?'<div class="m-rtile-when">'+nbEsc(t.when)+'</div>':'')+'</div>';
+    }).join('')+'</div></nav>';
+}
+// "מפת אבחון": the first question and its answers. Each answer jumps to the step that
+// handles it (or to its branch in the first step) and opens it. Navigation only.
+function nbMMapHTML(b){
+  // The first question that offers a choice (an opening step may only lead on to the next one).
+  var qi=-1;
+  for(var i=0;i<b.questions.length;i++) if(b.questions[i].answers.length>=2){ qi=i; break; }
+  if(qi<0) return '';
+  var q=b.questions[qi];
+  var ask=nbPlain(q.q).trim()?q.q:q.title;
+  return '<nav class="m-dmap" aria-label="מפת אבחון"><h2 class="m-sec-title">מפת אבחון</h2><div class="m-dmap-q">'+ask+'</div><div class="m-dmap-opts">'
+    +q.answers.map(function(a,ai){
+      var go=a.go||'', to=/^q:\d+$/.test(go)?parseInt(go.slice(2),10):qi;
+      return '<button type="button" class="m-dmap-opt" onclick="nbMMapGo('+to+','+(to===qi?ai:-1)+')"><span>'+a.text+'</span><span class="m-go-arrow">←</span></button>';
+    }).join('')+'</div></nav>';
+}
+function nbMMapGo(step,branch){
+  nbMJump(null,step);
+  if(branch<0) return;
+  var el=document.querySelectorAll('#m-step-'+step+' .m-branch')[branch];
+  if(el){ el.classList.remove('m-flash'); void el.offsetWidth; el.classList.add('m-flash'); }
+}
+function nbMAll(open){ document.querySelectorAll('#article-content .m-step.av-col').forEach(function(u){ nbSetUnitOpen(u,open); }); }
 // Jumps to a step and highlights it; the step offers a way back to where the agent came from.
 function nbMJump(from,to){
   var el=document.getElementById('m-step-'+to);
@@ -5970,9 +6198,37 @@ var NB_SITE_PW_HASH='8e314059d60884de414898c3d73acedeafd3d10d948277e29a00a4d3bd7
 var NB_UNLOCK_KEY='wecom_kb_unlocked';
 function nbIsUnlocked(){ try{ return sessionStorage.getItem(NB_UNLOCK_KEY)==='1'; }catch(e){ return false; } }
 function nbSha256(text){
+  // crypto.subtle exists only on https and localhost. On a plain-http address (the office
+  // network preview, http://<pc-ip>:5790) the same hash is computed in JavaScript.
+  if(!(window.crypto&&crypto.subtle)) return Promise.resolve(nbSha256Js(new TextEncoder().encode(text)));
   return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
     return [].map.call(new Uint8Array(buf),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
   });
+}
+// SHA-256 (FIPS 180-4) on bytes; returns lowercase hex.
+function nbSha256Js(bytes){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l=bytes.length, n=((l+9+63)>>6)<<6, m=new Uint8Array(n);
+  m.set(bytes); m[l]=0x80;
+  var bits=l*8; m[n-4]=bits>>>24; m[n-3]=(bits>>>16)&255; m[n-2]=(bits>>>8)&255; m[n-1]=bits&255;
+  m[n-8]=Math.floor(l/0x20000000)&255;
+  var W=new Array(64), r=function(x,c){ return (x>>>c)|(x<<(32-c)); };
+  for(var o=0;o<n;o+=64){
+    for(var i=0;i<16;i++) W[i]=(m[o+i*4]<<24)|(m[o+i*4+1]<<16)|(m[o+i*4+2]<<8)|m[o+i*4+3];
+    for(i=16;i<64;i++){
+      var s0=r(W[i-15],7)^r(W[i-15],18)^(W[i-15]>>>3), s1=r(W[i-2],17)^r(W[i-2],19)^(W[i-2]>>>10);
+      W[i]=(W[i-16]+s0+W[i-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])|0;
+      var t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0; H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){ return ('00000000'+(x>>>0).toString(16)).slice(-8); }).join('');
 }
 function nbGateLockHTML(){
   return '<h1 class="gate-title">מאגר ידע פנימי</h1>'
