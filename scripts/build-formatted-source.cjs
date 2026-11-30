@@ -403,7 +403,8 @@ function main() {
 
     const origins = readable.map(f => ({ file: f, name: path.basename(f), items: readOrigin(f) }));
     const originLines = origins.flatMap(o => o.items.flatMap(it => it.rows ? it.rows.flat() : [it.text])).filter(Boolean);
-    if (originLines.length < 3) { report.skipped.push(`${code} (origin has almost no text)`); continue; }
+    // An origin that is only an image (a price table, for example) can still be built from --content.
+    if (originLines.length < 3 && !contentFile) { report.skipped.push(`${code} (origin has almost no text)`); continue; }
 
     const content = contentFile ? JSON.parse(fs.readFileSync(path.resolve(contentFile), 'utf8')) : null;
     let blocks = content ? content.blocks : [];

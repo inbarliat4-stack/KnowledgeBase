@@ -8,6 +8,7 @@
 //   node scripts/check-source-changes.cjs                 check: report changes and the proposed versions (writes nothing)
 //   node scripts/check-source-changes.cjs --write         add the proposed versions to index.html and update the snapshot
 //   node scripts/check-source-changes.cjs --publish=O-50  publish an approved proposed version in index.html
+//   node scripts/check-source-changes.cjs --write --only=O-10  check one document only (others stay for a later check)
 //   node scripts/check-source-changes.cjs --baseline      snapshot all documents as they are now (no proposals)
 //
 // Proposed versions apply only the lines that changed, so the rest of the item
@@ -27,6 +28,7 @@ const indexPath = path.join(root, 'index.html');
 const args = process.argv.slice(2);
 const write = args.includes('--write');
 const baseline = args.includes('--baseline');
+const onlyCode = (args.find(a => a.startsWith('--only=')) || '').slice('--only='.length).toUpperCase();
 const publishCode = (args.find(a => a.startsWith('--publish=')) || '').slice('--publish='.length).toUpperCase();
 
 // ── Reading documents ───────────────────────────────────────────────────
@@ -229,7 +231,7 @@ function main() {
     return;
   }
 
-  const changed = Object.keys(now).filter(c => !snapshot.docs[c] || JSON.stringify(snapshot.docs[c]) !== JSON.stringify(now[c]));
+  const changed = Object.keys(now).filter(c => (!onlyCode || c === onlyCode) && (!snapshot.docs[c] || JSON.stringify(snapshot.docs[c]) !== JSON.stringify(now[c])));
   console.log(`Last check: ${snapshot.takenAt}. Documents: ${files.length}. Changed: ${changed.length}.`);
   if (!changed.length) return;
 
