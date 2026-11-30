@@ -20,10 +20,6 @@ wecom-kb/
     └── wp-bridge.js/.css ← hand-written WordPress layer (persistence, read-only mode)
 ```
 
-## What's new in 1.7.0 (30.11.2026)
-
-- **Permissions screen.** Tools → wecom מאגר ידע now has a "הרשאות" table: every role on the site, how many users have it, and צפייה or עריכה for each. The app, the REST API and document conversion all follow it. Until it is saved, roles keep the 1.6.0 behaviour (edit if they can edit posts).
-
 ## What's new in 1.6.0 (30.11.2026) – "Version 30.11"
 
 The changes come from `index.html` as usual; the plugin's PHP is unchanged apart from the version number.
@@ -113,15 +109,15 @@ Editors can upload a source document (PDF, PNG, Word `.docx` or `.txt`, up to 20
 
 ## Permissions
 
-Set under **Tools → wecom מאגר ידע → הרשאות** (since 1.7.0). Every signed-in user sees everything that is published. For each role on the site, an administrator picks:
+**Not active in the current deployment.** The platform the plugin is installed on handles sign-in itself, so the WordPress roles below don't apply there and everyone sees all content, drafts and pending items included. The table describes what the plugin enforces on a site where WordPress roles are used.
 
-| Access | Gets |
-|---|---|
-| צפייה | read-only app: search, guided diagnosis and copy buttons work; no create, edit, delete, trash, history or world management, and only published items. Elements with class `nb-edit-only` are hidden. |
-| עריכה | the full app: create, edit, approve and publish items and drafts. Converting a source document also needs `upload_files`. |
-| Site administrators (`manage_options`) | always full, plus import and export on the Tools page |
+| Who | Capability (filter) | Gets |
+|---|---|---|
+| Agents | `read` (`wecom_kb_view_cap`) | read-only app: no create, edit, delete, trash, history or world management. Search, guided diagnosis and copy buttons work. Elements with class `nb-edit-only` are hidden. |
+| Content editors | `edit_posts` (`wecom_kb_edit_cap`) | full app |
+| Admins | `manage_options` | plus Tools → import/export |
 
-A user with several roles edits if any of them is set to עריכה. A role not saved on the screen yet edits only if it can edit posts (`wecom_kb_edit_cap`, default `edit_posts`). Roles and who has them stay managed by the site (Microsoft sign-in and the role editor); the plugin only reads them. Logged-out visitors are redirected to the login page. Read-only is enforced on the server (REST permission checks); hiding the buttons is only cosmetic.
+Logged-out visitors are redirected to the login page. Read-only is enforced on the server (REST permission checks); hiding the buttons is only cosmetic.
 
 ## REST API (`/wp-json/wecom-kb/v1/`)
 

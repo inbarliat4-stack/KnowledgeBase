@@ -2,7 +2,7 @@
 /**
  * Plugin Name: wecom – מאגר ידע פנימי
  * Description: פלטפורמת הידע לנציגי שירות ותמיכה של wecom. מוסיף תבנית עמוד "wecom – מאגר ידע" ושומר את הספרייה, סל המיחזור והיסטוריית הגרסאות במסד הנתונים של WordPress.
- * Version:     1.7.0
+ * Version:     1.6.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: wecom-kb
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WECOM_KB_VERSION', '1.7.0' );
+define( 'WECOM_KB_VERSION', '1.6.0' );
 define( 'WECOM_KB_FILE', __FILE__ );
 define( 'WECOM_KB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WECOM_KB_URL', plugin_dir_url( __FILE__ ) );
@@ -36,40 +36,6 @@ function wecom_kb_view_cap() {
  */
 function wecom_kb_edit_cap() {
 	return apply_filters( 'wecom_kb_edit_cap', 'edit_posts' );
-}
-
-/**
- * Permissions by role (Tools → wecom מאגר ידע → הרשאות).
- * Every signed-in user can read everything. Per role, an administrator chooses
- * "עריכה" (create, edit, approve) or "צפייה" (read only). A role not set on the
- * screen yet follows its WordPress capability: it edits if it can edit posts.
- * Administrators (manage_options) always have full access.
- */
-const WECOM_KB_ROLE_OPTION = 'wecom_kb_role_access';
-
-function wecom_kb_role_access( $role_name ) {
-	$saved = get_option( WECOM_KB_ROLE_OPTION, array() );
-	if ( is_array( $saved ) && isset( $saved[ $role_name ] ) && in_array( $saved[ $role_name ], array( 'read', 'edit' ), true ) ) {
-		return $saved[ $role_name ];
-	}
-	$role = get_role( $role_name );
-	return ( $role && $role->has_cap( wecom_kb_edit_cap() ) ) ? 'edit' : 'read';
-}
-
-function wecom_kb_can_edit( $user = null ) {
-	$user = $user ? $user : wp_get_current_user();
-	if ( ! $user || ! $user->exists() ) {
-		return false;
-	}
-	if ( user_can( $user, 'manage_options' ) ) {
-		return true;
-	}
-	foreach ( (array) $user->roles as $role_name ) {
-		if ( 'edit' === wecom_kb_role_access( $role_name ) ) {
-			return true;
-		}
-	}
-	return false;
 }
 
 register_activation_hook( __FILE__, 'wecom_kb_activate' );
@@ -187,9 +153,9 @@ function wecom_kb_boot_data() {
 	return array(
 		'restUrl'   => esc_url_raw( rest_url( 'wecom-kb/v1/' ) ),
 		'nonce'     => wp_create_nonce( 'wp_rest' ),
-		'canEdit'   => wecom_kb_can_edit(),
+		'canEdit'   => current_user_can( wecom_kb_edit_cap() ),
 		// Source-document conversion is available (an API key is configured).
-		'canImport' => wecom_kb_can_edit() && current_user_can( 'upload_files' ) && Wecom_KB_Importer::enabled(),
+		'canImport' => current_user_can( wecom_kb_edit_cap() ) && current_user_can( 'upload_files' ) && Wecom_KB_Importer::enabled(),
 		'user'      => array(
 			'id'   => $user->ID,
 			'name' => $user->display_name,

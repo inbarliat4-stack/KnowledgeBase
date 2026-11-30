@@ -14,69 +14,6 @@ class Wecom_KB_Admin {
 		add_action( 'admin_post_wecom_kb_export', array( __CLASS__, 'export' ) );
 		add_action( 'admin_post_wecom_kb_import', array( __CLASS__, 'import' ) );
 		add_action( 'admin_post_wecom_kb_ai_key', array( __CLASS__, 'save_ai_key' ) );
-		add_action( 'admin_post_wecom_kb_roles', array( __CLASS__, 'save_roles' ) );
-	}
-
-	/** Saves the access level chosen for each role on the "הרשאות" screen. */
-	public static function save_roles() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( 'אין הרשאה.', 403 );
-		}
-		check_admin_referer( 'wecom_kb_roles' );
-		$posted = isset( $_POST['wecom_kb_role'] ) && is_array( $_POST['wecom_kb_role'] ) ? wp_unslash( $_POST['wecom_kb_role'] ) : array();
-		$valid  = array_keys( wp_roles()->get_names() );
-		$save   = array();
-		foreach ( $posted as $role => $level ) {
-			$role  = sanitize_key( $role );
-			$level = sanitize_key( $level );
-			if ( in_array( $role, $valid, true ) && in_array( $level, array( 'read', 'edit' ), true ) ) {
-				$save[ $role ] = $level;
-			}
-		}
-		update_option( WECOM_KB_ROLE_OPTION, $save, false );
-		wp_safe_redirect( add_query_arg( 'wecom_kb_notice', 'roles_saved', admin_url( 'tools.php?page=wecom-kb' ) ) . '#wecom-kb-roles' );
-		exit;
-	}
-
-	/** The "הרשאות" table: every site role, how many users have it, and its access. */
-	private static function render_roles() {
-		$counts = count_users();
-		$counts = isset( $counts['avail_roles'] ) ? $counts['avail_roles'] : array();
-		$names  = wp_roles()->get_names();
-		?>
-		<h2 id="wecom-kb-roles">הרשאות</h2>
-		<p style="max-width:760px">כל משתמש מחובר רואה את כל התוכן שפורסם. כאן קובעים לכל תפקיד באתר אם הוא <strong>צפייה</strong> בלבד, או <strong>עריכה</strong>: יצירה, עריכה, אישור ופרסום של פריטי ידע וטיוטות. מנהלי האתר תמיד בעלי הרשאה מלאה, כולל ייבוא וייצוא. התפקידים עצמם והשיוך של משתמשים לתפקידים נשארים כפי שהם באתר.</p>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="wecom_kb_roles">
-			<?php wp_nonce_field( 'wecom_kb_roles' ); ?>
-			<table class="widefat striped" style="max-width:640px">
-				<thead><tr><th>תפקיד</th><th>משתמשים</th><th>הרשאה במאגר הידע</th></tr></thead>
-				<tbody>
-				<?php foreach ( $names as $role => $label ) : ?>
-					<?php
-					$r     = get_role( $role );
-					$admin = $r && $r->has_cap( 'manage_options' );
-					$level = wecom_kb_role_access( $role );
-					?>
-					<tr>
-						<td><?php echo esc_html( translate_user_role( $label ) ); ?> <code style="font-size:11px"><?php echo esc_html( $role ); ?></code></td>
-						<td><?php echo (int) ( isset( $counts[ $role ] ) ? $counts[ $role ] : 0 ); ?></td>
-						<td>
-							<?php if ( $admin ) : ?>
-								מלאה (מנהל אתר)
-							<?php else : ?>
-								<label style="margin-left:14px"><input type="radio" name="wecom_kb_role[<?php echo esc_attr( $role ); ?>]" value="read" <?php checked( 'read', $level ); ?>> צפייה</label>
-								<label><input type="radio" name="wecom_kb_role[<?php echo esc_attr( $role ); ?>]" value="edit" <?php checked( 'edit', $level ); ?>> עריכה</label>
-							<?php endif; ?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-			</table>
-			<p class="description">משתמש עם כמה תפקידים מקבל עריכה אם אחד מהם מוגדר לעריכה. תפקיד חדש שעוד לא נשמר כאן מקבל עריכה רק אם הוא יכול לערוך פוסטים באתר.</p>
-			<?php submit_button( 'שמירת הרשאות', 'primary', 'submit', false ); ?>
-		</form>
-		<?php
 	}
 
 	public static function save_ai_key() {
@@ -123,8 +60,6 @@ class Wecom_KB_Admin {
 				<div class="notice notice-success"><p>הייבוא הושלם. הגרסה הקודמת נשמרה בהיסטוריית הגרסאות.</p></div>
 			<?php elseif ( 'ai_saved' === $notice ) : ?>
 				<div class="notice notice-success"><p>הגדרות המרת המסמכים נשמרו.</p></div>
-			<?php elseif ( 'roles_saved' === $notice ) : ?>
-				<div class="notice notice-success"><p>ההרשאות נשמרו. הן חלות מהכניסה הבאה של כל משתמש לאפליקציה.</p></div>
 			<?php elseif ( $notice ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( $notice ); ?></p></div>
 			<?php endif; ?>
@@ -158,8 +93,6 @@ class Wecom_KB_Admin {
 					</td>
 				</tr>
 			</table>
-
-			<?php self::render_roles(); ?>
 
 			<h2>המרת מסמכי מקור (AI)</h2>
 			<p style="max-width:760px">עורכים יכולים להעלות מסמך מקור (PDF, Word או טקסט) והמערכת ממירה אותו לטיוטת פריט ידע במבנה המתאים. הטיוטה לא מתפרסמת אוטומטית: עורך בודק ומאשר אותה.

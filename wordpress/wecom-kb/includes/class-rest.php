@@ -19,7 +19,7 @@ class Wecom_KB_Rest {
 			return current_user_can( wecom_kb_view_cap() );
 		};
 		$can_edit = function () {
-			return wecom_kb_can_edit();
+			return current_user_can( wecom_kb_edit_cap() );
 		};
 
 		register_rest_route(
