@@ -20,6 +20,10 @@ wecom-kb/
     └── wp-bridge.js/.css ← hand-written WordPress layer (persistence, read-only mode)
 ```
 
+## What's new in 1.6.2 (2.12.2026)
+
+- **Content.** `NB_SEED_VERSION` is now 82: O-50's process title updated from its formatted source document ("תהליך הפעלת SIM (מתאים גם לניוד וגם להפעלה)").
+
 ## What's new in 1.6.1 (30.11.2026)
 
 - **Temporary bridge for when Microsoft sign-in is down.** Tools → wecom מאגר ידע → "גישה זמנית מהרשת הפנימית": an administrator can let visitors who are not signed in read the knowledge base, but only from internal network addresses (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; filter `wecom_kb_guest_ranges`). Guests get the read-only app with published items only, no version history, and cannot save (checked on the server). Off by default; while it is on, every administrator sees a reminder in wp-admin. The address used is the connection's own (`REMOTE_ADDR`), never a forwarded header.
