@@ -20,6 +20,11 @@ wecom-kb/
     └── wp-bridge.js/.css ← hand-written WordPress layer (persistence, read-only mode)
 ```
 
+## What's new in 1.7.1 (2.12.2026)
+
+- **Permissions screen is back** (from 1.7.0, reverted in 1.6.1). Tools → wecom מאגר ידע → "הרשאות": every site role, how many users have it, and צפייה or עריכה for each. The app, the REST API and document conversion all follow it. Until it is saved, roles keep the 1.6.0 behaviour (edit if they can edit posts).
+- Keeps the 1.6.1 temporary bridge (now off on the live site) and the 1.6.2 content.
+
 ## What's new in 1.6.2 (2.12.2026)
 
 - **Content.** `NB_SEED_VERSION` is now 82: O-50's process title updated from its formatted source document ("תהליך הפעלת SIM (מתאים גם לניוד וגם להפעלה)").

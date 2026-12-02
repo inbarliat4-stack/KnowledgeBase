@@ -40,7 +40,7 @@ class Wecom_KB_Importer {
 				'methods'             => WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'handle' ),
 				'permission_callback' => function () {
-					return current_user_can( wecom_kb_edit_cap() ) && current_user_can( 'upload_files' );
+					return wecom_kb_can_edit() && current_user_can( 'upload_files' );
 				},
 			)
 		);
