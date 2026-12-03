@@ -20,6 +20,10 @@ wecom-kb/
     └── wp-bridge.js/.css ← hand-written WordPress layer (persistence, read-only mode)
 ```
 
+## What's new in 1.7.2 (3.12.2026)
+
+- Same code as 1.7.1, with content version 90 (O-51, O-02, O-40/O-41/O-44/S-60 to draft). A new number so the upload can be told apart from the first 1.7.1 zip (content version 82).
+
 ## What's new in 1.7.1 (2.12.2026)
 
 - **Permissions screen is back** (from 1.7.0, reverted in 1.6.1). Tools → wecom מאגר ידע → "הרשאות": every site role, how many users have it, and צפייה or עריכה for each. The app, the REST API and document conversion all follow it. Until it is saved, roles keep the 1.6.0 behaviour (edit if they can edit posts).
