@@ -15,6 +15,17 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const pluginDir = path.join(__dirname, 'wecom-kb');
+
+// Consistency with the origin folder first (scripts/check-references.cjs): no build while a
+// published item has a non-ready origin, a code that differs from its origin, or a duplicate code.
+{
+  const r = require('child_process').spawnSync(process.execPath, [path.join(root, 'scripts', 'check-references.cjs')], { encoding: 'utf8' });
+  process.stdout.write(r.stdout || '');
+  if (r.status !== 0) {
+    console.error('Build stopped: fix the errors above (scripts/check-references.cjs).');
+    process.exit(1);
+  }
+}
 const src = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 function between(open, close, from) {

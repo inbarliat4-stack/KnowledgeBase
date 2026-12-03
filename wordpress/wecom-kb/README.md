@@ -25,6 +25,7 @@ wecom-kb/
 - **Permissions screen is back** (from 1.7.0, reverted in 1.6.1). Tools → wecom מאגר ידע → "הרשאות": every site role, how many users have it, and צפייה or עריכה for each. The app, the REST API and document conversion all follow it. Until it is saved, roles keep the 1.6.0 behaviour (edit if they can edit posts).
 - Keeps the 1.6.1 temporary bridge (now off on the live site) and the 1.6.2 content.
 - **Content.** `NB_SEED_VERSION` 85: O-51 no longer points to O-44 for the eSIM check (O-44 is about VoLTE). O-40, O-41 and O-44 go back to draft, because their origins are still in the draft folder ("טיוטה - בבדיקה עדין"); saved libraries get this once (`NB_SEED_STATUS_MIGRATIONS`).
+- **Content.** `NB_SEED_VERSION` 86: S-60 back to draft (its origin is marked להשלים). The build now runs `scripts/check-references.cjs` first and stops if a published item has a non-ready origin, a code that differs from its origin, or a duplicate code.
 
 ## What's new in 1.6.2 (2.12.2026)
 

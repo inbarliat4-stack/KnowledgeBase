@@ -101,3 +101,7 @@ Not in git (shared OneDrive folder only):
 ## WordPress plugin
 
 `wordpress/wecom-kb/` packages the same app as a WordPress plugin, with a shared library in the WordPress database and AI conversion through Anthropic's API. Its assets are generated from `index.html` with `node wordpress/build.cjs`, which does not zip the plugin. The current version is 1.5.0, and `wordpress/wecom-kb.zip` is the installable archive. Adapting the plugin to the source-document workflow above is a separate, later task. See the [plugin README](wordpress/wecom-kb/README.md).
+
+## Consistency with the origin folder
+
+`node scripts/check-references.cjs` compares the app items with "מסמכי DOCx מוכנים לפרסום" (Kira's shared folder). Errors (the plugin build stops): a published item whose origin is in a draft folder, marked להשלים, "אצל …", or outside the shared folder; an item code that differs from its origin file's code; two items with one code. To check: references to codes that have no published item (the app shows them as plain text "to complete", never as a link), titles that differ from the origin file name, and origin files with no code or a duplicate code. `node wordpress/build.cjs` runs it first.
